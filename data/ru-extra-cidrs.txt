@@ -1,0 +1,4 @@
+# Russian IPv4 prefixes missing from the aggregated IPdeny zone.
+# ROSTPAY LTD, AS204846; RIPE inetnum country: RU.
+# https://apps.db.ripe.net/db-web-ui/query?searchtext=188.130.153.0%2F24
+188.130.153.0/24

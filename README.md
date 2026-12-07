@@ -89,7 +89,7 @@ Use remote rule-sets in your sing-box config:
 
 ## Data Sources
 
-- **IP ranges:** [ipdeny.com](https://www.ipdeny.com/ipblocks/) (aggregated RU zones, updated daily)
+- **IP ranges:** [ipdeny.com](https://www.ipdeny.com/ipblocks/) (aggregated RU zones, updated daily), supplemented by documented missing Russian IPv4 prefixes in `data/ru-extra-cidrs.txt`. The build merges overlapping CIDRs.
 - **Domains:** Hand-curated list of Russian services on non-.ru TLDs (`data/ru-direct-domains.txt`)
 - **Private subnets:** RFC 1918 + RFC 5737 + RFC 6598
 

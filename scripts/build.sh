@@ -36,8 +36,22 @@ RU_IP_COUNT=$(wc -l < "${TEMP_DIR}/ru-aggregated.zone")
 echo "Downloaded ${RU_IP_COUNT} RU CIDR ranges"
 
 echo "=== Step 2: Generate plain-text files ==="
-# ru-ip.txt — plain CIDR list
-cp "${TEMP_DIR}/ru-aggregated.zone" "${OUTPUT_DIR}/ru-ip.txt"
+# ru-ip.txt — merge the country zone with documented RIPE WHOIS supplements.
+python3 - "${TEMP_DIR}/ru-aggregated.zone" "${REPO_ROOT}/data/ru-extra-cidrs.txt" "${OUTPUT_DIR}/ru-ip.txt" <<'PYSCRIPT'
+import ipaddress
+import sys
+from pathlib import Path
+
+networks = []
+for filename in sys.argv[1:3]:
+    for line in Path(filename).read_text().splitlines():
+        cidr = line.split("#", 1)[0].strip()
+        if cidr:
+            networks.append(ipaddress.IPv4Network(cidr))
+
+merged = ipaddress.collapse_addresses(networks)
+Path(sys.argv[3]).write_text("".join(f"{network}\n" for network in merged))
+PYSCRIPT
 
 # ru-domains.txt — strip comments and empty lines
 grep -v '^#' "${REPO_ROOT}/data/ru-direct-domains.txt" \
